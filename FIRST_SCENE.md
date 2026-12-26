@@ -33,9 +33,11 @@ La orientación sobre el mapa no es lo mismo que la inclinación del disco respe
 
 ## Estado reproducible del observador
 
-Toda escena que incluya posiciones del Sol, la Luna o planetas tendrá una fecha y hora UTC explícitas. Para una vista ligada al horizonte local también se necesita latitud, longitud y convención de horizonte. Una fecha como “20 de mayo” por sí sola no determina la escena.
+**Época base inicial:** 20 de mayo de 2026, 00:00 UTC. Se adopta como instante convencional y reproducible para arrancar; se podrá cambiar más adelante.
 
-La primera versión puede mostrar el mapa ecuatorial sin horizonte mientras se eligen el año y el lugar de referencia. Al fijar esos datos, se añade una vista local reproducible. Guardar la época y la ubicación en la URL o en un objeto de configuración permite repetir la misma escena.
+La primera vista será una carta ecuatorial geocéntrica, sin horizonte local. Así se puede fijar la disposición de los objetos sin escoger todavía una ciudad ni afirmar qué queda sobre el horizonte de una persona concreta. Para una vista local posterior habrá que añadir latitud y longitud, además de conservar fecha y hora UTC.
+
+Guardar la época y, cuando corresponda, la ubicación en la URL o en un objeto de configuración permite repetir la misma escena.
 
 ## Datos mínimos por objeto
 
@@ -70,8 +72,8 @@ La imagen de una encuesta y el diámetro tabulado no tienen por qué coincidir e
 - No usar la alineación bidimensional del cielo como evidencia de cercanía tridimensional.
 - No presentar inclinaciones inferidas como medidas directas.
 - No mezclar objetos observados, posiciones calculadas y escenarios hipotéticos sin marcarlos.
-- No decidir todavía si el mapa principal es geocéntrico local o una carta ecuatorial: mantener la primera implementación preparada para ambas vistas.
+- La primera vista es ecuatorial geocéntrica; una carta del horizonte local será una capa posterior.
 
 ## Próximo paso técnico
 
-Preparar un conjunto de datos pequeño y trazable para las estrellas guía y Andrómeda; después generar una página estática que dibuje ese catálogo en una proyección celeste y permita inspeccionar sus metadatos. Incorporar el Sistema Solar con una época explícita cuando queden fijados año y observador.
+Preparar un conjunto de datos pequeño y trazable para las estrellas guía y Andrómeda; después generar una página estática que dibuje ese catálogo en una proyección celeste y permita inspeccionar sus metadatos. Incorporar el Sistema Solar usando la época base definida arriba.
