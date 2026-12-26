@@ -30,8 +30,8 @@
       "stars": [
         {"name":"Polaris","raDeg":37.954562,"decDeg":89.264108,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Polaris"},
         {"name":"Yildun","raDeg":263.054159,"decDeg":86.586460,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=del+UMi"},
-        {"name":"Epsilon UMi","raDeg":251.492083,"decDeg":82.037222,"source":"https://www.kusastro.kyoto-u.ac.jp/vsnet/gcvs2/UMIepsilon.html"},
-        {"name":"Zeta UMi","raDeg":235.514724,"decDeg":77.794066,"source":"https://simbad.u-strasbg.fr/simbad/sim-basic?Ident=Z+Ursae+Minoris"},
+        {"name":"Epsilon UMi","raDeg":251.492680,"decDeg":82.037260,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=eps+UMi"},
+        {"name":"Zeta UMi","raDeg":236.014660,"decDeg":77.794494,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=zet+UMi"},
         {"name":"Eta UMi","raDeg":244.376126,"decDeg":75.755343,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=eta+UMi"},
         {"name":"Pherkad","raDeg":230.182098,"decDeg":71.834026,"source":"https://arcosmos.space/stars/pherkad"},
         {"name":"Kochab","raDeg":222.676495,"decDeg":74.155548,"source":"https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=bet+UMi"}
@@ -44,12 +44,12 @@
       "source": "SIMBAD positions (ICRS, J2000); individual source URLs are attached to each star.",
       "stars": [
         {"name":"Betelgeuse","raDeg":88.792939,"decDeg":7.407064,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Betelgeuse"},
-        {"name":"Rigel","raDeg":78.634467,"decDeg":-8.201638,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Rigel"},
+        {"name":"Rigel","raDeg":78.634467,"decDeg":-8.201638,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Rigel"},\n        {"name":"Bellatrix","raDeg":81.282764,"decDeg":6.349703,"source":"https://simbad.u-strasbg.fr/simbad/sim-basic?Ident=bellatrix"},\n        {"name":"Saiph","raDeg":86.939120,"decDeg":-9.669605,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=kap+Ori"},
         {"name":"Alnitak","raDeg":85.189709,"decDeg":-1.942583,"source":"https://arcosmos.space/stars/alnitak"},
         {"name":"Alnilam","raDeg":84.053389,"decDeg":-1.201920,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Alnilam"},
         {"name":"Mintaka","raDeg":83.001667,"decDeg":-0.299095,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Mintaka"}
       ],
-      "lines": [["Betelgeuse","Alnitak","Alnilam","Mintaka","Rigel"]]
+      "lines": [["Betelgeuse","Bellatrix","Rigel","Saiph","Betelgeuse"],["Saiph","Alnitak","Alnilam","Mintaka","Rigel"]]
     }
   ],
   "galaxies": [
