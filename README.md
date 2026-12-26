@@ -2,8 +2,7 @@
 
 ¿Cómo cambia la silueta de una galaxia fija al mover el observador? La aplicación muestra las mismas 4.500 estrellas desde la cámara, en planta (XY) y de perfil (XZ). El punto verde señala al observador y el dorado marca el centro.
 
-
-Antes de ampliar o portar el modelo, consulta el [borrador de fundamentos y objetivos](FOUNDATIONS.md).
+Antes de ampliar o portar el modelo, consulta el [borrador de fundamentos y objetivos](FOUNDATIONS.md). La nueva [especificación de la escena celeste de referencia](FIRST_SCENE.md) define el primer mapa con estrellas guía, Sistema Solar y Andrómeda.
 
 ## Ejecución
 
