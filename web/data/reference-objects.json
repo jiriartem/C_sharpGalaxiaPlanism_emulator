@@ -4,7 +4,7 @@
     "referenceInstantUTC": "2026-05-20T00:00:00Z",
     "coordinateFrame": "ICRS, equinox/epoch J2000.0 as returned by the cited catalog entry",
     "observer": "Geocentric; no local horizon",
-    "projection": "Equirectangular (right ascension runs right-to-left)",
+    "projection": "Mollweide overview; local gnomonic views for each reference group",
     "note": "The fixed J2000 catalogue positions are not propagated to the reference instant. Solar System bodies are not included yet."
   },
   "groups": [
