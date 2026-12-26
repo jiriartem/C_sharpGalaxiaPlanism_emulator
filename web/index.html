@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta celeste · referencias</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d2d;--line:#25364b;--text:#e9f1fb;--muted:#a5b4c6;--gold:#ffcf74;--cyan:#83d9ec;--violet:#c3a6ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 60% 15%,#13233a 0,#08111f 65%);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1280px;margin:auto;padding:28px 20px 48px}header{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:20px}h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.03em}.eyebrow{color:var(--cyan);text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;font-weight:700}.sub{color:var(--muted);max-width:720px;margin:0}.epoch{white-space:nowrap;border:1px solid #3b5068;background:#12243a;border-radius:999px;padding:8px 13px;color:#d4e5f8;font-size:.88rem}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}.panel{background:linear-gradient(145deg,#122136,#0d1928);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 40px #0003}.chart-panel{padding:14px}.canvas-wrap{position:relative;width:100%;aspect-ratio:2.1/1;min-height:290px}canvas{width:100%;height:100%;display:block}.toolbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:6px 8px 0;color:var(--muted);font-size:.9rem}.toolbar label{display:flex;gap:7px;align-items:center}.toolbar input{accent-color:#83d9ec}.scale{margin-left:auto}.side{padding:20px}.side h2{font-size:1.05rem;margin:0 0 12px}.selection{min-height:172px;border-bottom:1px solid var(--line);padding-bottom:14px}.selection h3{margin:0 0 8px;color:var(--gold);font-size:1.22rem}.selection p{margin:6px 0;color:var(--muted);font-size:.9rem}.selection a,.legend a{color:var(--cyan)}.legend{padding-top:14px}.legend p{margin:7px 0;color:var(--muted);font-size:.88rem}.swatch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}.note{margin:16px 2px 0;color:var(--muted);font-size:.88rem}.tag{display:inline-block;border:1px solid #40516a;border-radius:999px;padding:2px 8px;font-size:.73rem;color:#c5d4e4;margin-top:8px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:15px}.selection{border:0;border-right:1px solid var(--line);padding-right:14px}.legend{padding-top:0}}@media(max-width:600px){main{padding:22px 12px}.epoch{font-size:.76rem}.side{display:block}.selection{border:0;border-bottom:1px solid var(--line);padding-right:0}.canvas-wrap{min-height:240px;aspect-ratio:1.25/1}.toolbar{gap:10px}.scale{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="eyebrow">Galaxiaplanism · escena 01</div><h1>Una carta, un punto de vista</h1><p class="sub">Primer mapa de referencias: las estrellas de Osa Mayor, Osa Menor y Orión, más la posición y forma aparente de Andrómeda.</p></div><div class="epoch">20 mayo 2026 · 00:00 UTC</div></header>
+<div class="layout">
+<section class="panel chart-panel" aria-label="Carta ecuatorial interactiva">
+<div class="canvas-wrap"><canvas id="sky" aria-label="Mapa del cielo con estrellas y Andrómeda" role="img"></canvas></div>
+<div class="toolbar">
+<label><input id="toggle-ursa-major" type="checkbox" checked> Osa Mayor</label>
+<label><input id="toggle-ursa-minor" type="checkbox" checked> Osa Menor</label>
+<label><input id="toggle-orion" type="checkbox" checked> Orión</label>
+<label><input id="toggle-m31" type="checkbox" checked> Andrómeda</label>
+<label class="scale">Ampliación de vista <input id="zoom" type="range" min="1" max="2.4" step=".1" value="1"><span id="zoom-label">1×</span></label>
+</div>
+</section>
+<aside class="panel side">
+<section class="selection" id="selection" aria-live="polite"><h2>Selecciona una referencia</h2><p>El mapa usa coordenadas ecuatoriales. El este celeste queda a la izquierda, como en una carta astronómica convencional.</p></section>
+<section class="legend"><h2>Qué representa el mapa</h2>
+<p><span class="swatch" style="background:#ffcf74"></span>Osa Mayor</p><p><span class="swatch" style="background:#83d9ec"></span>Osa Menor</p><p><span class="swatch" style="background:#ff938e"></span>Orión</p><p><span class="swatch" style="background:#c3a6ff"></span>Andrómeda</p>
+<p class="tag">ICRS · J2000 · proyección equirectangular</p></section>
+</aside>
+</div>
+<p class="note"><strong>Lectura:</strong> las líneas de constelación son guías convencionales entre estrellas, no estructuras conectadas en el espacio. Las posiciones estelares son de catálogo J2000 y aún no están propagadas hasta la fecha de referencia. El óvalo de M31 usa el diámetro D25 (190′ × 60′, PA 35°) y está ampliado para que se distinga en el mapa de todo el cielo. El mapa no tiene horizonte local; Sol, Luna y planetas se añadirán con posiciones calculadas para la época elegida.</p>
+</main>
+<script>
+const data = {
+  "metadata": {
+    "title": "Carta inicial de referencias celestes",
+    "referenceInstantUTC": "2026-05-20T00:00:00Z",
+    "coordinateFrame": "ICRS, equinox/epoch J2000.0 as returned by the cited catalog entry",
+    "observer": "Geocentric; no local horizon",
+    "projection": "Equirectangular (right ascension runs right-to-left)",
+    "note": "The fixed J2000 catalogue positions are not propagated to the reference instant. Solar System bodies are not included yet."
+  },
+  "groups": [
+    {
+      "id": "ursa-major",
+      "name": "Osa Mayor · asterismo del Carro",
+      "source": "SIMBAD object positions; individual source URLs are attached to each star.",
+      "stars": [
+        {"name":"Dubhe","raDeg":165.931958,"decDeg":61.751028,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Dubhe"},
+        {"name":"Merak","raDeg":165.460333,"decDeg":56.382434,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Merak"},
+        {"name":"Phecda","raDeg":178.457255,"decDeg":53.694733,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Phecda"},
+        {"name":"Megrez","raDeg":183.856499,"decDeg":57.032617,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=del+UMa"},
+        {"name":"Alioth","raDeg":193.507290,"decDeg":55.959823,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=ALIOTH"},
+        {"name":"Mizar","raDeg":200.981419,"decDeg":54.925352,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Mizar"},
+        {"name":"Alkaid","raDeg":206.885157,"decDeg":49.313267,"source":"https://simbad.u-strasbg.fr/simbad/sim-id?Ident=Alkaid&protocol=html"}
+      ],
+      "lines": [["Dubhe","Merak","Phecda","Megrez","Dubhe"],["Megrez","Alioth","Mizar","Alkaid"]]
+    },
+    {
+      "id": "ursa-minor",
+      "name": "Osa Menor · asterismo del Carro",
+      "source": "SIMBAD object positions; individual source URLs are attached to each star.",
+      "stars": [
+        {"name":"Polaris","raDeg":37.954562,"decDeg":89.264108,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Polaris"},
+        {"name":"Yildun","raDeg":263.054159,"decDeg":86.586460,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=del+UMi"},
+        {"name":"Epsilon UMi","raDeg":251.492083,"decDeg":82.037222,"source":"https://www.kusastro.kyoto-u.ac.jp/vsnet/gcvs2/UMIepsilon.html"},
+        {"name":"Zeta UMi","raDeg":235.514724,"decDeg":77.794066,"source":"https://simbad.u-strasbg.fr/simbad/sim-basic?Ident=Z+Ursae+Minoris"},
+        {"name":"Eta UMi","raDeg":244.376126,"decDeg":75.755343,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=eta+UMi"},
+        {"name":"Pherkad","raDeg":230.182098,"decDeg":71.834026,"source":"https://arcosmos.space/stars/pherkad"},
+        {"name":"Kochab","raDeg":222.676495,"decDeg":74.155548,"source":"https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=bet+UMi"}
+      ],
+      "lines": [["Polaris","Yildun","Epsilon UMi","Zeta UMi","Eta UMi","Pherkad","Kochab","Zeta UMi"]]
+    },
+    {
+      "id": "orion",
+      "name": "Orión · estrellas guía",
+      "source": "SIMBAD positions (ICRS, J2000); individual source URLs are attached to each star.",
+      "stars": [
+        {"name":"Betelgeuse","raDeg":88.792939,"decDeg":7.407064,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Betelgeuse"},
+        {"name":"Rigel","raDeg":78.634467,"decDeg":-8.201638,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Rigel"},
+        {"name":"Alnitak","raDeg":85.189709,"decDeg":-1.942583,"source":"https://arcosmos.space/stars/alnitak"},
+        {"name":"Alnilam","raDeg":84.053389,"decDeg":-1.201920,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Alnilam"},
+        {"name":"Mintaka","raDeg":83.001667,"decDeg":-0.299095,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Mintaka"}
+      ],
+      "lines": [["Betelgeuse","Alnitak","Alnilam","Mintaka","Rigel"]]
+    }
+  ],
+  "galaxies": [
+    {
+      "id":"m31",
+      "name":"Andrómeda · M31",
+      "raDeg":10.684708,
+      "decDeg":41.268750,
+      "majorAxisArcmin":190,
+      "minorAxisArcmin":60,
+      "positionAngleDeg":35,
+      "diameterDefinition":"D25 ellipse",
+      "source":"https://vizier.cfa.harvard.edu/viz-bin/VizieR-5?-out.add=.&-source=J%2FApJS%2F173%2F185&recno=36",
+      "coordinateSource":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=M31",
+      "note":"Catalogue ellipse, not a sharp physical edge. Its size on the full-sky chart is enlarged for legibility."
+    }
+  ]
+};
+const colors = {"ursa-major":"#ffcf74","ursa-minor":"#83d9ec","orion":"#ff938e","m31":"#c3a6ff"};
+const canvas=document.getElementById("sky"),ctx=canvas.getContext("2d");
+let zoom=1,selected=null,hit=[];
+function project(ra,dec,w,h){const pad=36;const x=pad+((360-ra)/360)*(w-pad*2);const y=pad+((90-dec)/180)*(h-pad*2);return {x,y};}
+function draw(){
+ const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ canvas.width=Math.max(1,rect.width*dpr);canvas.height=Math.max(1,rect.height*dpr);
+ const w=rect.width,h=rect.height;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const cx=w/2,cy=h/2;ctx.save();ctx.translate(cx,cy);ctx.scale(zoom,zoom);ctx.translate(-cx,-cy);
+ const pad=36;
+ ctx.strokeStyle="#26384e";ctx.lineWidth=1;ctx.fillStyle="#91a4ba";ctx.font="11px system-ui";
+ for(let dec=-60;dec<=60;dec+=30){const p=project(0,dec,w,h);ctx.beginPath();ctx.moveTo(pad,p.y);ctx.lineTo(w-pad,p.y);ctx.stroke();ctx.fillText((dec>0?"+":"")+dec+"°",4,p.y+4);}
+ for(let hour=0;hour<24;hour+=4){const ra=hour*15,p=project(ra,0,w,h);ctx.beginPath();ctx.moveTo(p.x,pad);ctx.lineTo(p.x,h-pad);ctx.stroke();ctx.fillText(hour+"h",p.x-8,h-10);}
+ ctx.fillStyle="#d3dfed";ctx.font="11px system-ui";ctx.fillText("Ascensión recta · aumenta hacia la izquierda",w/2-105,h-10);
+ hit=[];
+ for(const group of data.groups){
+  if(!document.getElementById("toggle-"+group.id).checked)continue;
+  const col=colors[group.id],byName=Object.fromEntries(group.stars.map(s=>[s.name,s]));
+  ctx.strokeStyle=col+"99";ctx.lineWidth=1.2;
+  for(const chain of group.lines){ctx.beginPath();chain.forEach((name,i)=>{const s=byName[name],p=project(s.raDeg,s.decDeg,w,h);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)});ctx.stroke();}
+  for(const s of group.stars){const p=project(s.raDeg,s.decDeg,w,h),r=(s.name==="Polaris"?4:3);
+   ctx.beginPath();ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=10;ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+   ctx.fillStyle="#eaf1f8";ctx.font="11px system-ui";ctx.fillText(s.name,p.x+6,p.y-5);hit.push({x:p.x,y:p.y,r:10,item:{...s,group:group.name,type:"Estrella guía"}});}
+ }
+ if(document.getElementById("toggle-m31").checked){
+  const g=data.galaxies[0],p=project(g.raDeg,g.decDeg,w,h);
+  const sx=(w-pad*2)/360,sy=(h-pad*2)/180;
+  const major=Math.max(10,g.majorAxisArcmin/60*sx*18),minor=Math.max(5,g.minorAxisArcmin/60*sy*18);
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(-g.positionAngleDeg*Math.PI/180);
+  ctx.beginPath();ctx.ellipse(0,0,major/2,minor/2,0,0,Math.PI*2);ctx.fillStyle=colors.m31+"44";ctx.strokeStyle=colors.m31;ctx.lineWidth=2;ctx.fill();ctx.stroke();ctx.restore();
+  ctx.fillStyle="#e8dcff";ctx.font="12px system-ui";ctx.fillText("M31",p.x+major/2+5,p.y-3);
+  hit.push({x:p.x,y:p.y,r:Math.max(14,major/2),item:{...g,type:"Galaxia"}});
+ }
+ ctx.restore();
+}
+function show(item){selected=item;const box=document.getElementById("selection");let html="<h2>"+item.type+"</h2><h3>"+item.name+"</h3>";
+ html+="<p>"+(item.group?item.group+"<br>":"")+"RA "+(item.raDeg/15).toFixed(5)+" h · Dec "+item.decDeg.toFixed(5)+"°</p>";
+ if(item.majorAxisArcmin)html+="<p>Ejes D25: "+item.majorAxisArcmin+"′ × "+item.minorAxisArcmin+"′<br>Ángulo de posición: "+item.positionAngleDeg+"°</p><p>"+item.note+"</p>";
+ html+='<p><a href="'+item.source+'" target="_blank" rel="noopener">Abrir fuente de datos ↗</a></p>';
+ if(item.coordinateSource)html+='<p><a href="'+item.coordinateSource+'" target="_blank" rel="noopener">Fuente de coordenadas ↗</a></p>';
+ box.innerHTML=html;
+}
+canvas.addEventListener("click",e=>{const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,dist=Infinity;for(const h of hit){const d=Math.hypot(x-h.x,y-h.y);if(d<h.r&&d<dist){best=h;dist=d;}}if(best)show(best.item);});
+["ursa-major","ursa-minor","orion","m31"].forEach(id=>document.getElementById("toggle-"+id).addEventListener("change",draw));
+document.getElementById("zoom").addEventListener("input",e=>{zoom=Number(e.target.value);document.getElementById("zoom-label").textContent=zoom.toFixed(1)+"×";draw();});
+new ResizeObserver(draw).observe(canvas);draw();
+</script>
+</body></html>
