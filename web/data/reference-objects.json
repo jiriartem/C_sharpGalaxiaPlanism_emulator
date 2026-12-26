@@ -36,7 +36,7 @@
         {"name":"Pherkad","raDeg":230.182098,"decDeg":71.834026,"source":"https://arcosmos.space/stars/pherkad"},
         {"name":"Kochab","raDeg":222.676495,"decDeg":74.155548,"source":"https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=bet+UMi"}
       ],
-      "lines": [["Polaris","Yildun","Epsilon UMi","Zeta UMi","Eta UMi","Pherkad","Kochab","Zeta UMi"]]
+      "lines": [["Polaris","Yildun","Epsilon UMi","Eta UMi"],["Eta UMi","Zeta UMi","Pherkad","Kochab","Eta UMi"]]
     },
     {
       "id": "orion",
@@ -49,7 +49,7 @@
         {"name":"Alnilam","raDeg":84.053389,"decDeg":-1.201920,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Alnilam"},
         {"name":"Mintaka","raDeg":83.001667,"decDeg":-0.299095,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Mintaka"}
       ],
-      "lines": [["Betelgeuse","Bellatrix","Rigel","Saiph","Betelgeuse"],["Saiph","Alnitak","Alnilam","Mintaka","Rigel"]]
+      "lines": [["Betelgeuse","Bellatrix","Rigel","Saiph","Betelgeuse"],["Alnitak","Alnilam","Mintaka"]]
     }
   ],
   "galaxies": [
