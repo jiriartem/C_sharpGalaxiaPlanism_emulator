@@ -13,60 +13,206 @@
       "name": "Osa Mayor · asterismo del Carro",
       "source": "SIMBAD object positions; individual source URLs are attached to each star.",
       "stars": [
-        {"name":"Dubhe","raDeg":165.931958,"decDeg":61.751028,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Dubhe"},
-        {"name":"Merak","raDeg":165.460333,"decDeg":56.382434,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Merak"},
-        {"name":"Phecda","raDeg":178.457255,"decDeg":53.694733,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Phecda"},
-        {"name":"Megrez","raDeg":183.856499,"decDeg":57.032617,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=del+UMa"},
-        {"name":"Alioth","raDeg":193.507290,"decDeg":55.959823,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=ALIOTH"},
-        {"name":"Mizar","raDeg":200.981419,"decDeg":54.925352,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Mizar"},
-        {"name":"Alkaid","raDeg":206.885157,"decDeg":49.313267,"source":"https://simbad.u-strasbg.fr/simbad/sim-id?Ident=Alkaid&protocol=html"}
+        {
+          "name": "Dubhe",
+          "raDeg": 165.931958,
+          "decDeg": 61.751028,
+          "source": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Dubhe"
+        },
+        {
+          "name": "Merak",
+          "raDeg": 165.460333,
+          "decDeg": 56.382434,
+          "source": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Merak"
+        },
+        {
+          "name": "Phecda",
+          "raDeg": 178.457255,
+          "decDeg": 53.694733,
+          "source": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Phecda"
+        },
+        {
+          "name": "Megrez",
+          "raDeg": 183.856499,
+          "decDeg": 57.032617,
+          "source": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=del+UMa"
+        },
+        {
+          "name": "Alioth",
+          "raDeg": 193.50729,
+          "decDeg": 55.959823,
+          "source": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=ALIOTH"
+        },
+        {
+          "name": "Mizar",
+          "raDeg": 200.981419,
+          "decDeg": 54.925352,
+          "source": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Mizar"
+        },
+        {
+          "name": "Alkaid",
+          "raDeg": 206.885157,
+          "decDeg": 49.313267,
+          "source": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=Alkaid&protocol=html"
+        }
       ],
-      "lines": [["Dubhe","Merak","Phecda","Megrez","Dubhe"],["Megrez","Alioth","Mizar","Alkaid"]]
+      "lines": [
+        [
+          "Dubhe",
+          "Merak",
+          "Phecda",
+          "Megrez",
+          "Dubhe"
+        ],
+        [
+          "Megrez",
+          "Alioth",
+          "Mizar",
+          "Alkaid"
+        ]
+      ]
     },
     {
       "id": "ursa-minor",
       "name": "Osa Menor · asterismo del Carro",
       "source": "SIMBAD object positions; individual source URLs are attached to each star.",
       "stars": [
-        {"name":"Polaris","raDeg":37.954562,"decDeg":89.264108,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Polaris"},
-        {"name":"Yildun","raDeg":263.054159,"decDeg":86.586460,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=del+UMi"},
-        {"name":"Epsilon UMi","raDeg":251.492680,"decDeg":82.037260,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=eps+UMi"},
-        {"name":"Zeta UMi","raDeg":236.014660,"decDeg":77.794494,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=zet+UMi"},
-        {"name":"Eta UMi","raDeg":244.376126,"decDeg":75.755343,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=eta+UMi"},
-        {"name":"Pherkad","raDeg":230.182098,"decDeg":71.834026,"source":"https://arcosmos.space/stars/pherkad"},
-        {"name":"Kochab","raDeg":222.676495,"decDeg":74.155548,"source":"https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=bet+UMi"}
+        {
+          "name": "Polaris",
+          "raDeg": 37.954562,
+          "decDeg": 89.264108,
+          "source": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Polaris"
+        },
+        {
+          "name": "Yildun",
+          "raDeg": 263.054159,
+          "decDeg": 86.58646,
+          "source": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=del+UMi"
+        },
+        {
+          "name": "Epsilon UMi",
+          "raDeg": 251.49268,
+          "decDeg": 82.03726,
+          "source": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=eps+UMi"
+        },
+        {
+          "name": "Zeta UMi",
+          "raDeg": 236.01466,
+          "decDeg": 77.794494,
+          "source": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=zet+UMi"
+        },
+        {
+          "name": "Eta UMi",
+          "raDeg": 244.376126,
+          "decDeg": 75.755343,
+          "source": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=eta+UMi"
+        },
+        {
+          "name": "Pherkad",
+          "raDeg": 230.182098,
+          "decDeg": 71.834026,
+          "source": "https://arcosmos.space/stars/pherkad"
+        },
+        {
+          "name": "Kochab",
+          "raDeg": 222.676495,
+          "decDeg": 74.155548,
+          "source": "https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=bet+UMi"
+        }
       ],
-      "lines": [["Polaris","Yildun","Epsilon UMi","Eta UMi"],["Eta UMi","Zeta UMi","Pherkad","Kochab","Eta UMi"]]
+      "lines": [
+        [
+          "Polaris",
+          "Yildun",
+          "Epsilon UMi",
+          "Zeta UMi",
+          "Kochab"
+        ],
+        [
+          "Kochab",
+          "Pherkad",
+          "Eta UMi",
+          "Zeta UMi"
+        ]
+      ]
     },
     {
       "id": "orion",
       "name": "Orión · estrellas guía",
       "source": "SIMBAD positions (ICRS, J2000); individual source URLs are attached to each star.",
       "stars": [
-        {"name":"Betelgeuse","raDeg":88.792939,"decDeg":7.407064,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Betelgeuse"},
-        {"name":"Rigel","raDeg":78.634467,"decDeg":-8.201638,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Rigel"},
-        {"name":"Bellatrix","raDeg":81.282764,"decDeg":6.349703,"source":"https://simbad.u-strasbg.fr/simbad/sim-basic?Ident=bellatrix"},
-        {"name":"Saiph","raDeg":86.939120,"decDeg":-9.669605,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=kap+Ori"},
-        {"name":"Alnitak","raDeg":85.189709,"decDeg":-1.942583,"source":"https://arcosmos.space/stars/alnitak"},
-        {"name":"Alnilam","raDeg":84.053389,"decDeg":-1.201920,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Alnilam"},
-        {"name":"Mintaka","raDeg":83.001667,"decDeg":-0.299095,"source":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Mintaka"}
+        {
+          "name": "Betelgeuse",
+          "raDeg": 88.792939,
+          "decDeg": 7.407064,
+          "source": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Betelgeuse"
+        },
+        {
+          "name": "Rigel",
+          "raDeg": 78.634467,
+          "decDeg": -8.201638,
+          "source": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Rigel"
+        },
+        {
+          "name": "Bellatrix",
+          "raDeg": 81.282764,
+          "decDeg": 6.349703,
+          "source": "https://simbad.u-strasbg.fr/simbad/sim-basic?Ident=bellatrix"
+        },
+        {
+          "name": "Saiph",
+          "raDeg": 86.93912,
+          "decDeg": -9.669605,
+          "source": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=kap+Ori"
+        },
+        {
+          "name": "Alnitak",
+          "raDeg": 85.189709,
+          "decDeg": -1.942583,
+          "source": "https://arcosmos.space/stars/alnitak"
+        },
+        {
+          "name": "Alnilam",
+          "raDeg": 84.053389,
+          "decDeg": -1.20192,
+          "source": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Alnilam"
+        },
+        {
+          "name": "Mintaka",
+          "raDeg": 83.001667,
+          "decDeg": -0.299095,
+          "source": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=Mintaka"
+        }
       ],
-      "lines": [["Betelgeuse","Bellatrix","Rigel","Saiph","Betelgeuse"],["Alnitak","Alnilam","Mintaka"]]
+      "lines": [
+        [
+          "Betelgeuse",
+          "Bellatrix",
+          "Rigel",
+          "Saiph",
+          "Betelgeuse"
+        ],
+        [
+          "Alnitak",
+          "Alnilam",
+          "Mintaka"
+        ]
+      ]
     }
   ],
   "galaxies": [
     {
-      "id":"m31",
-      "name":"Andrómeda · M31",
-      "raDeg":10.684708,
-      "decDeg":41.268750,
-      "majorAxisArcmin":190,
-      "minorAxisArcmin":60,
-      "positionAngleDeg":35,
-      "diameterDefinition":"D25 ellipse",
-      "source":"https://vizier.cfa.harvard.edu/viz-bin/VizieR-5?-out.add=.&-source=J%2FApJS%2F173%2F185&recno=36",
-      "coordinateSource":"https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=M31",
-      "note":"Catalogue ellipse, not a sharp physical edge. Its size on the full-sky chart is enlarged for legibility."
+      "id": "m31",
+      "name": "Andrómeda · M31",
+      "raDeg": 10.684708,
+      "decDeg": 41.26875,
+      "majorAxisArcmin": 190,
+      "minorAxisArcmin": 60,
+      "positionAngleDeg": 35,
+      "diameterDefinition": "D25 ellipse",
+      "source": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-5?-out.add=.&-source=J%2FApJS%2F173%2F185&recno=36",
+      "coordinateSource": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=M31",
+      "note": "Catalogue ellipse, not a sharp physical edge. Its size on the full-sky chart is enlarged for legibility."
     }
   ]
 }
