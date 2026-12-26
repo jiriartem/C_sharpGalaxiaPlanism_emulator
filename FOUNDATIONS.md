@@ -1,81 +1,81 @@
-# Fundamentos y objetivos del emulador web
+# Fundamentos y objetivos del proyecto
 
-**Estado:** borrador de alcance 0.1. Define una primera etapa; no inicia todavía la migración.
+**Estado:** alcance acordado para la primera etapa. Fija propósito y límites; todavía no inicia la migración.
 
 ## Propósito
 
-Crear una versión web, reproducible y comprensible del emulador de perspectiva que ya existe en C#. El proyecto sirve para explorar cómo cambia una representación visual cuando cambia la posición del observador, y para poder inspeccionar los supuestos, los parámetros y las transformaciones que producen cada imagen.
+Crear un repositorio independiente, especializado en visualizaciones, para explorar cómo se representa la orientación de las galaxias desde el punto de vista de un observador.
 
-El resultado debe permitir repetir el mismo estado y distinguir con claridad entre el modelo geométrico, su representación visual y cualquier interpretación que se quiera proponer.
+La primera etapa partirá de modelos sencillos y controlables. El objetivo es entender qué parte de la apariencia depende de la geometría del objeto, de la orientación y de la posición del observador. Si esos modelos llegan a producir preguntas y predicciones comparables, una etapa posterior podrá estudiar qué coincide con datos astronómicos reales y qué no.
+
+El proyecto acompaña a Galaxiaplanismo Lab, pero tiene repositorio, alcance y ciclo de desarrollo propios. Cuando la visualización tenga una primera versión clara y revisable, se podrá enlazar desde el laboratorio.
+
+## Principios
+
+- Separar con claridad observación, geometría del modelo, proyección, interpretación y afirmaciones físicas.
+- Empezar por modelos pequeños cuyos parámetros y transformaciones se puedan inspeccionar.
+- Mantener semillas, parámetros y estados reproducibles.
+- Mostrar varias vistas del mismo estado, de forma que el usuario pueda relacionar el objeto, el observador y la imagen aparente.
+- Registrar supuestos y límites junto a cada visualización, no sólo en documentación externa.
+- Si se incorporan datos reales, conservar fuente, fecha, sistema de coordenadas, unidades, incertidumbres, transformaciones aplicadas y distinción entre cantidades medidas e inferidas.
+- Buscar casos que contradigan o limiten cada explicación visual; una imagen coincidente por sí sola no valida un mecanismo.
+- Mantener el código y los archivos originales en sus repositorios de origen. La migración no modifica los proyectos de `C:\Users\Propietario\Code`.
+
+## Identidad visual y tecnología
+
+La interfaz seguirá la estética de Galaxiaplanismo Lab: paleta, jerarquía tipográfica, tarjetas, iconografía y controles coherentes, con adaptación a escritorio y móvil. El proyecto conservará su independencia técnica y no dependerá de que la web principal esté cargada para funcionar.
+
+Propuesta inicial de implementación: HTML, CSS y JavaScript en módulos pequeños; Canvas 2D para escenas animadas y HTML semántico para controles, leyendas y explicaciones. No se elige un framework hasta que un requisito real lo justifique.
 
 ## Primera unidad de trabajo
 
-La versión inicial se limita al emulador que acompaña a este repositorio:
+El punto de partida será el emulador incluido en este repositorio:
 
-- Disco sintético de 4.500 estrellas generado con semilla fija.
+- Disco sintético de 4.500 estrellas con semilla fija.
 - Observador en una órbita ondulada: `(15 cos t, 15 sin t, 3 + h sin 3t)`.
 - Tres representaciones coordinadas: cielo aparente, planta XY y perfil XZ.
 - Movimiento del observador y giro del disco como controles separados.
-- Controles equivalentes para amplitud, zoom y reinicio.
+- Amplitud vertical, zoom y reinicio.
 
-La geometría, los parámetros, la semilla y el significado de cada vista deben quedar documentados. Si la implementación web cambia una convención del C#, el cambio se registra y se explica.
+Este modelo es un primer instrumento para examinar perspectiva y orientación aparente. Sus unidades son arbitrarias, tiene tres brazos y una rotación rígida. No calcula gravedad, propagación de luz ni distancias astronómicas reales.
 
-## Qué queremos conseguir
+## Objetivos por etapas
 
-1. **Repetibilidad.** Una semilla y unos parámetros determinados producen las mismas estrellas y posiciones.
-2. **Correspondencia verificable.** Las transformaciones de cámara y proyección web se pueden contrastar con las ecuaciones y comprobaciones del programa C#.
-3. **Separación clara.** El estado y la geometría no dependen del dibujo ni de los controles de la página.
-4. **Lectura simultánea.** Las vistas aparente, XY y XZ representan el mismo estado de la simulación.
-5. **Uso accesible.** Los controles tienen etiquetas y valores visibles, funcionan con teclado y se adaptan a pantallas pequeñas.
-6. **Publicación sencilla.** La primera versión funciona como sitio estático, sin servidor ni ejecución de .NET en el navegador.
-7. **Procedencia explícita.** Se conserva el vínculo al código C# de referencia, junto con diferencias y cambios introducidos durante la adaptación.
+### Etapa 1 · Reproducción geométrica
 
-## Alcance científico y límites
+Portar el emulador actual a la web manteniendo semilla, geometría, recorrido de cámara y controles. Separar el modelo matemático del renderizado y de la interfaz.
 
-Este emulador usa unidades arbitrarias, tres brazos y una rotación rígida. Ilustra perspectiva geométrica. No calcula gravedad, propagación de la luz ni distancias astronómicas reales, y no es una simulación validada de una galaxia.
+### Etapa 2 · Orientación y perspectiva
 
-Las imágenes generadas muestran las consecuencias del modelo implementado; por sí solas no prueban que ese modelo describa un objeto astronómico. Toda hipótesis añadida después debe presentarse separada de los datos sintéticos, indicar sus condiciones y permitir comparar casos favorables y desfavorables.
+Hacer explícitas las variables que relacionan galaxia, observador e imagen: orientación del disco, inclinación respecto a la línea de visión, posición angular aparente y posición del observador. Explorar cómo cambian las vistas al variar una condición cada vez.
 
-## Propuesta técnica inicial
+### Etapa 3 · Comparación con observaciones
 
-- HTML, CSS y JavaScript en módulos pequeños.
-- Canvas 2D para las estrellas animadas; elementos HTML para controles, texto y estado.
-- Una capa de modelo para semilla, geometría, cámara y evolución temporal.
-- Una capa de renderizado para las tres vistas.
-- Una capa de interfaz para controles y accesibilidad.
-- Pruebas numéricas para la orientación de la cámara, la proyección, los límites y la repetibilidad. No se añade infraestructura hasta que el prototipo la necesite.
+Sólo después de definir qué magnitudes de la visualización pueden compararse con observaciones, incorporar datos reales documentados. Registrar la procedencia, calibración, resolución, incertidumbre y selección de cada conjunto; separar las medidas originales de las reconstrucciones y de las cantidades inferidas.
 
-El C# permanece como referencia de comportamiento durante esta etapa. No se modifican ni se reemplazan los proyectos fuente de `C:\Users\Propietario\Code`.
+### Etapa 4 · Síntesis y publicación
 
-## Secuencia de trabajo
-
-1. **Fijar la especificación:** ecuaciones, convenciones de coordenadas, unidades, semilla y controles.
-2. **Separar el modelo:** reproducir las funciones de cámara y proyección sin interfaz.
-3. **Comparar resultados:** comprobar las invariantes numéricas frente al C#.
-4. **Dibujar las tres vistas:** mantenerlas sincronizadas y sensibles al tamaño de pantalla.
-5. **Añadir interacción:** movimiento, giro, amplitud, zoom, pausa y reinicio con controles accesibles.
-6. **Documentar y publicar:** indicar diferencias, límites y estado de comprobación.
+Documentar resultados favorables, negativos y ambiguos; exponer límites del modelo; enlazar el repositorio desde Galaxiaplanismo Lab cuando la primera visualización esté lista para revisión.
 
 ## Criterios de aceptación de la primera versión web
 
-- La página carga sin instalar .NET ni iniciar un servidor de aplicación.
-- Con la semilla y parámetros iniciales documentados, las tres vistas muestran un mismo estado reproducible.
-- El usuario puede pausar y reanudar el movimiento del observador y del disco de forma independiente.
-- Amplitud, zoom y reinicio tienen el comportamiento descrito y valores visibles.
-- Las comprobaciones geométricas pasan en el flujo automatizado del repositorio.
-- La página identifica el modelo como exploración conceptual de perspectiva y declara sus límites.
+- La página funciona como aplicación estática, sin servidor ni ejecución de .NET en el navegador.
+- La semilla y los parámetros iniciales producen un estado reproducible.
+- Las tres vistas muestran el mismo estado y se actualizan de forma coordinada.
+- El usuario puede pausar y reanudar por separado el observador y el disco.
+- Amplitud, zoom y reinicio tienen valores visibles y funcionan con teclado y en pantallas pequeñas.
+- Las transformaciones geométricas tienen comprobaciones numéricas contrastables con la implementación C#.
+- La interfaz usa una estética coherente con Galaxiaplanismo Lab y distingue el modelo sintético de una observación astronómica.
 
 ## Fuera de alcance por ahora
 
-- Migrar todos los formularios o prototipos de `C:\Users\Propietario\Code` de una vez.
-- Añadir gravedad, datos astronómicos, propagación óptica o nuevas fuerzas.
-- Afirmar que el emulador reproduce una galaxia real.
-- Elegir todavía una licencia para el código o incorporar materiales de terceros sin revisar su procedencia y condiciones.
+- Migrar todos los formularios o prototipos de `C:\Users\Propietario\Code` a la vez.
+- Añadir gravedad, datos astronómicos o nuevos mecanismos antes de fijar y comprobar la geometría inicial.
+- Afirmar que una imagen sintética representa una galaxia real.
+- Enlazar la visualización como si fuera un resultado validado antes de que exista una versión revisable.
+- Elegir una licencia o incorporar materiales de terceros sin revisar su procedencia y condiciones.
 
-## Decisiones abiertas
+## Registro de cambios de alcance
 
-- ¿Conservamos la apariencia actual o mantenemos sólo geometría y comportamiento mientras adaptamos el diseño al sitio?
-- ¿La animación debe comenzar en pausa para facilitar la inspección o continuar automática como en el C#?
-- ¿La primera publicación vive sólo en este repositorio o se enlaza después desde Galaxiaplanismo Lab?
-
-Estas decisiones se pueden cerrar antes de empezar el renderizador web.
+- **0.2:** repositorio independiente especializado en visualizaciones; estética coherente con Galaxiaplanismo Lab; meta de estudiar orientación aparente de galaxias desde el observador; modelos sencillos primero y comparación con datos reales sólo en una etapa posterior y documentada.
+- **0.1:** propósito inicial centrado en portar el emulador de perspectiva existente.
