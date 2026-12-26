@@ -2,9 +2,15 @@
 
 ¿Cómo cambia la silueta de una galaxia fija al mover el observador? La aplicación muestra las mismas 4.500 estrellas desde la cámara, en planta (XY) y de perfil (XZ). El punto verde señala al observador y el dorado marca el centro.
 
-Antes de ampliar o portar el modelo, consulta el [borrador de fundamentos y objetivos](FOUNDATIONS.md). La nueva [especificación de la escena celeste de referencia](FIRST_SCENE.md) define el primer mapa con estrellas guía, Sistema Solar y Andrómeda.
+Antes de ampliar o portar el modelo, consulta el [borrador de fundamentos y objetivos](FOUNDATIONS.md). La [especificación de la escena celeste de referencia](FIRST_SCENE.md) fija la época inicial y el alcance del primer mapa.
 
-## Ejecución
+## Primer prototipo web
+
+La [carta celeste estática](web/index.html) dibuja estrellas guía de Osa Mayor, Osa Menor y Orión, además de la elipse de catálogo de Andrómeda. Los datos con sus fuentes están en [reference-objects.json](web/data/reference-objects.json). La escena está fijada al 20 de mayo de 2026, 00:00 UTC; las estrellas usan posiciones de catálogo J2000 sin propagación a esa fecha. Aún no incluye Sol, Luna ni planetas.
+
+Para verla localmente, sirve la carpeta del repositorio con cualquier servidor estático y abre `/web/`.
+
+## Ejecución del emulador C#
 
 En Windows con el SDK de .NET 8 o compatible y el entorno de escritorio de .NET 8, abre Galaxiaplanism.csproj en Visual Studio o ejecuta desde la carpeta del proyecto:
 
