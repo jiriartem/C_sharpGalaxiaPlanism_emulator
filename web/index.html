@@ -134,7 +134,7 @@ function draw(){
   const g=data.galaxies[0],p=project(g.raDeg,g.decDeg,w,h);
   const sx=(w-pad*2)/360,sy=(h-pad*2)/180;
   const major=Math.max(10,g.majorAxisArcmin/60*sx*18),minor=Math.max(5,g.minorAxisArcmin/60*sy*18);
-  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(-g.positionAngleDeg*Math.PI/180);
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate((90-g.positionAngleDeg)*Math.PI/180);
   ctx.beginPath();ctx.ellipse(0,0,major/2,minor/2,0,0,Math.PI*2);ctx.fillStyle=colors.m31+"44";ctx.strokeStyle=colors.m31;ctx.lineWidth=2;ctx.fill();ctx.stroke();ctx.restore();
   ctx.fillStyle="#e8dcff";ctx.font="12px system-ui";ctx.fillText("M31",p.x+major/2+5,p.y-3);
   hit.push({x:p.x,y:p.y,r:Math.max(14,major/2),item:{...g,type:"Galaxia"}});
